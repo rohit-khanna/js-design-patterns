@@ -16,6 +16,28 @@ All of the code that runs inside the function lives in a closure, which provides
 
 **Implementation**: IIFE (Immediately Invoked Function Expression)- that exposes an object.
 
+```mermaid
+flowchart LR
+    Client --> fetch
+    Client --> add
+    Client -. "undefined" .-x users
+    subgraph UserAPIModule
+        subgraph Public
+            fetch["fetch()"]
+            add["add()"]
+        end
+        subgraph Private
+            users
+            logRequest["logRequest()"]
+            logMessage
+        end
+        fetch --> users
+        add --> users
+        add --> logRequest
+        logRequest --> logMessage
+    end
+```
+
 **Example**: In the example, the methods `fetch` and `add` are namespaced in their respective modules. And few private methods/properties are not available for consumption, like `logRequest()`,`users`,`books`,`logMessage`.
 
 ### Read More: [Module-Pattern-In-Depth, By Ben Cherry](http://www.adequatelygood.com/JavaScript-Module-Pattern-In-Depth.html)

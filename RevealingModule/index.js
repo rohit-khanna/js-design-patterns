@@ -14,19 +14,19 @@ const UserAPIModule = (function() {
   function logRequest() {
     console.log(logMessage, new Date());
   }
-  function privateFetchUsers() {
+  function fetchUsers() {
     // returning a string and not actual object
     return users.join(",");
   }
-  function privateAddUsers(userName) {
+  function addUsers(userName) {
     logRequest();
     return `New Users Count: ${users.push(userName)}`;
   }
 
   // public exposed
   return {
-    fetch: privateFetchUsers,
-    add: privateAddUsers
+    fetch: fetchUsers,
+    add: addUsers
   };
 })();
 

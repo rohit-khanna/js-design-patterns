@@ -14,6 +14,6 @@ chatRoom.register(martha);
 chatRoom.register(alice);
 
 martha.send("Hello All!"); // Broadcast a message
-alice.send("Hi Martha, How are you!", martha);
-john.send("Hi Martha!", martha);
-john.send("HI Alice!", alice);
+alice.send("Hi Martha, How are you!", "martha");
+john.send("Hi Martha!", "martha");
+john.send("HI Alice!", "alice");

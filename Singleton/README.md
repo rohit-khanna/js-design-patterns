@@ -12,6 +12,16 @@ It is one of the Creational Design Pattern .It restricts the instantiation of a 
 
 **Implementation**: Can be implemented either using Object Literals or conditional instantiation in IIFE's
 
+```mermaid
+flowchart TD
+    A["instance1 = getInstance()"] --> C{"instance exists?"}
+    B["instance2 = getInstance()"] --> C
+    C -- No --> D["create and store instance"]
+    C -- Yes --> E["reuse stored instance"]
+    D --> F["same object: instance1 === instance2"]
+    E --> F
+```
+
 **Example**:
 
 1.  <ins>Object Literal Notation</ins>

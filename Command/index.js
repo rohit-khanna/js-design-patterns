@@ -1,80 +1,89 @@
 // Command Pattern
 
-//#region  Actual Implementations
-function add(x, y) {
-  return x + y;
-}
-function sub(x, y) {
-  return x - y;
-}
-function mul(x, y) {
-  return x * y;
-}
-function div(x, y) {
-  return x / y;
-}
-//#endregion
-
-//#region  Commands
-const Command = function (name, commandImplementation, undo, value) {
-  this.commandImplementation = commandImplementation;
-  this.name = name;
-  this.undo = undo;
-  this.value = value;
-};
-
-const AddCommand = function (value) {
-  return new Command("add", add, sub, value);
-};
-const SubCommand = function (value) {
-  return new Command("subtract", sub, add, value);
-};
-const MulCommand = function (value) {
-  return new Command("multiply", mul, div, value);
-};
-const DivCommand = function (value) {
-  return new Command("divide", div, mul, value);
-};
-
-//#endregion
-
-//#region  Reciver
+//#region  Receiver: knows how to do the actual work
 const Calculator = function () {
   var currentValue = 0;
-  var commands = [];
-
-  function execute(command) {
-    var initVal = currentValue;
-    currentValue = command.commandImplementation(currentValue, command.value);
-    commands.push(command);
-    console.log(
-      `Performing ${command.name} command with Params(${initVal},${command.value}), to get ${currentValue}`
-    );
-  }
-
-  function undo() {
-    var initVal = currentValue;
-
-    var command = commands.pop();
-    currentValue = command.undo(currentValue, command.value);
-    console.log(
-      `UNdo ${command.name} command with Params(${initVal},${command.value}), to get ${currentValue}`
-    );
-  }
 
   return {
-    undo,
-    execute,
+    add: (x) => (currentValue += x),
+    sub: (x) => (currentValue -= x),
+    mul: (x) => (currentValue *= x),
+    div: (x) => (currentValue /= x),
   };
 };
 //#endregion
 
-const myCalculator = new Calculator();
+//#region  Commands: wrap a receiver call and its reverse
+const Command = function (name, execute, undo) {
+  this.name = name;
+  this.execute = execute;
+  this.undo = undo;
+};
 
-myCalculator.execute(new AddCommand(5));
-myCalculator.execute(new SubCommand(2));
-myCalculator.execute(new MulCommand(10));
-myCalculator.execute(new DivCommand(6));
+const AddCommand = function (calculator, value) {
+  return new Command(
+    `add ${value}`,
+    () => calculator.add(value),
+    () => calculator.sub(value)
+  );
+};
+const SubCommand = function (calculator, value) {
+  return new Command(
+    `subtract ${value}`,
+    () => calculator.sub(value),
+    () => calculator.add(value)
+  );
+};
+const MulCommand = function (calculator, value) {
+  return new Command(
+    `multiply ${value}`,
+    () => calculator.mul(value),
+    () => calculator.div(value)
+  );
+};
+const DivCommand = function (calculator, value) {
+  return new Command(
+    `divide ${value}`,
+    () => calculator.div(value),
+    () => calculator.mul(value)
+  );
+};
+//#endregion
 
-myCalculator.undo();
-myCalculator.undo();
+//#region  Invoker: runs commands and keeps history, knows nothing about Calculator
+const CommandManager = function () {
+  var history = [];
+
+  function execute(command) {
+    const result = command.execute();
+    history.push(command);
+    console.log(`Execute: ${command.name}, result: ${result}`);
+  }
+
+  function undo() {
+    const command = history.pop();
+    if (!command) {
+      console.log("Nothing to undo");
+      return;
+    }
+    console.log(`Undo: ${command.name}, result: ${command.undo()}`);
+  }
+
+  return {
+    execute,
+    undo,
+  };
+};
+//#endregion
+
+// Client
+const calculator = new Calculator();
+const commandManager = new CommandManager();
+
+commandManager.execute(new AddCommand(calculator, 5)); // 5
+commandManager.execute(new SubCommand(calculator, 2)); // 3
+commandManager.execute(new MulCommand(calculator, 10)); // 30
+commandManager.execute(new DivCommand(calculator, 6)); // 5
+
+commandManager.undo(); // 30
+commandManager.undo(); // 3

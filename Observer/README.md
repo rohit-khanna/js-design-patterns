@@ -12,7 +12,18 @@ It is a behavioral design Pattern. The Observers Subscribe to a subject for an e
 
 **Implementation**:
 
-![](https://www.dofactory.com/images/diagrams/javascript/javascript-observer.jpg)
+```mermaid
+sequenceDiagram
+    participant observer1 as observer1 (checkbox)
+    participant subject as Subject
+    observer1->>subject: subscribe("observer1", fn) on check
+    loop every 1 second
+        subject->>subject: notify()
+        subject-->>observer1: fn(currentTime)
+    end
+    observer1->>subject: unsubscribe("observer1") on uncheck
+    Note over observer1,subject: No more updates for observer1
+```
 
 In NodeJS, the observer pattern is already built into the core and available through EventEmitter class.
 ![Even Emitter](https://miro.medium.com/max/872/0*9sNEu5C1LWsxixBE.png)

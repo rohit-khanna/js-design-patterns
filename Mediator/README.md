@@ -4,8 +4,6 @@ In dictionary-A `Mediator` is a neutral party that assists in negotiations or co
 
 It is a behavioral design pattern that allow us to expose a unified interface through which different part of a system may communicate.
 
-![mediator design pattern](https://www.dofactory.com/images/diagrams/javascript/javascript-mediator.jpg)
-
 The **Mediator** pattern provides central authority over a group of objects by encapsulating how these objects interact. This model is useful for scenarios where there is a need to manage complex conditions in which every object is aware of any state change in any other object in the group.
 
 **Pattern Name**: Mediator
@@ -17,6 +15,21 @@ The **Mediator** pattern provides central authority over a group of objects by e
 **Solution**: Provide a workflow in `mediator` describing how the interactions with different objects are to be performed.
 
 **Implementation**:
+
+```mermaid
+sequenceDiagram
+    participant martha
+    participant chatRoom as chatRoom (Mediator)
+    participant john
+    participant alice
+    Note over martha,alice: Broadcast
+    martha->>chatRoom: send("Hello All!")
+    chatRoom->>john: receive(message, from)
+    chatRoom->>alice: receive(message, from)
+    Note over martha,alice: Direct message
+    alice->>chatRoom: send("Hi Martha, How are you!", "martha")
+    chatRoom->>martha: receive(message, from)
+```
 
 **Example**:
 A `Chatroom` with some `Participants` who wish to interact with each other.

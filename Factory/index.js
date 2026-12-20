@@ -43,23 +43,17 @@ partTime.prototype.constructor = partTime;
 //#endregion
 
 const EmployeeFactory = (function () {
-  var employee;
-
   const create = function (name, type) {
     switch (type) {
       case EMP_TYPE.FULL_TIME:
-        employee = new fullTime(name);
-        break;
+        return new fullTime(name);
       case EMP_TYPE.PART_TIME:
-        employee = new partTime(name);
-        break;
+        return new partTime(name);
       case EMP_TYPE.TEMPORARY:
-        employee = new temporary(name);
-        break;
+        return new temporary(name);
       default:
-        break;
+        throw new Error(`Unknown employee type: ${type}`);
     }
-    return employee;
   };
 
   return {

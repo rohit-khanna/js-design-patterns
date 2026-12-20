@@ -20,9 +20,21 @@ Facilitates:
 
 **Implementation**:
 
-**Example**:
+```mermaid
+flowchart LR
+    Client -->|"applyFor(amount)"| Mortgage["Mortgage (Facade)"]
+    subgraph Subsystems
+        Bank["Bank.verify()"]
+        Credit["CreditBureau.getScore()"]
+        Background["BackgroundVerifier.verify()"]
+    end
+    Mortgage --> Bank
+    Mortgage --> Credit
+    Mortgage --> Background
+    Mortgage -->|"approved or denied"| Client
+```
 
-![Order Facade Sample](https://miro.medium.com/max/1920/1*nrm8teBV3PNZIiR9gtuSqg.png)
+**Example**:
 
 To Apply for a Successful `Mortgage`, the interface is pretty simple- `applyFor()`. Howeever , at backend it may have to deal with `Bank` clarifications, `Credit` Score evaulation and `Background` verification.
 

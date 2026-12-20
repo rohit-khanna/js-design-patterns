@@ -1,6 +1,6 @@
 // Observer Pattern
 
-const subjectInstance = SubjectFactory.getInstance();
+const subjectInstance = new Subject();
 
 subjectInstance.subscribe("timeNow-data", function (newTime) {
   document.getElementById(`timeNow-data`).innerHTML = newTime;

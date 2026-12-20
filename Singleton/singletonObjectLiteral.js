@@ -2,5 +2,5 @@
 // Object Literal Implementation
 
 module.exports = {
-  getRandom: Math.random()
+  randomValue: Math.random()
 };

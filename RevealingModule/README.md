@@ -12,6 +12,31 @@ It is one of the Creational Design Pattern . Modules are an integral piece of an
 
 - All references are via the closure variables, not the return object.
 
+**Implementation**: The returned object only points to functions defined in the closure.
+
+```mermaid
+flowchart LR
+    Client --> fetch
+    Client --> add
+    subgraph UserAPIModule
+        subgraph Returned["Returned object"]
+            fetch
+            add
+        end
+        subgraph Closure
+            fetchUsers["fetchUsers()"]
+            addUsers["addUsers()"]
+            logRequest["logRequest()"]
+            users
+        end
+        fetch -. "points to" .-> fetchUsers
+        add -. "points to" .-> addUsers
+        fetchUsers --> users
+        addUsers --> users
+        addUsers --> logRequest
+    end
+```
+
 **Example**: Amending the same example (as used in `Module/index.js`), with changes requested in Revealing Module Pattern.
 
 - Better readability of Public Exposed Object Literal
